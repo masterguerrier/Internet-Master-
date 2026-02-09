@@ -1,0 +1,51 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6ff;
+}
+
+.header {
+    padding: 20px;
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    font-size: 24px;
+}
+
+.form-box {
+    background: white;
+    width: 320px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.planes {
+    padding: 40px;
+    text-align: center;
+}
+
+.planes-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.plan {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+}

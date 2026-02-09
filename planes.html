@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Planes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Internet Masterיה</div>
+</header>
+
+<section class="planes">
+
+    <h2>Elige tu Plan</h2>
+
+    <div class="planes-container">
+
+        <div class="plan">
+            <h3>Básico</h3>
+            <p class="velocidad">10 Mbps</p>
+            <p class="precio">RD$1,000 / mes</p>
+            <button onclick="contratarPlan('Básico','10 Mbps','1000')">
+                Contratar ahora
+            </button>
+        </div>
+
+        <div class="plan">
+            <h3>Estándar</h3>
+            <p class="velocidad">20 Mbps</p>
+            <p class="precio">RD$1,500 / mes</p>
+            <button onclick="contratarPlan('Estándar','20 Mbps','1500')">
+                Contratar ahora
+            </button>
+        </div>
+
+        <div class="plan">
+            <h3>Premium</h3>
+            <p class="velocidad">40 Mbps</p>
+            <p class="precio">RD$2,000 / mes</p>
+            <button onclick="contratarPlan('Premium','40 Mbps','2000')">
+                Contratar ahora
+            </button>
+        </div>
+
+    </div>
+</section>
+<img src="foto3.png.png" alt="">
+
+
+<script>
+function contratarPlan(plan, velocidad, precio) {
+
+    const usuario = JSON.parse(localStorage.getItem("usuario"));
+
+    if (!usuario) {
+        alert("Debes iniciar sesión");
+        window.location.href = "index.html";
+        return;
+    }
+
+    const mensaje =
+        "Hola, quiero contratar un plan de internet.\n\n" +
+        "👤 Nombre: " + usuario.nombre + "\n" +
+        "📧 Correo cliente: " + usuario.email + "\n" +
+        "📱 Celular cliente: " + usuario.celular + "\n\n" +
+        "📦 Plan elegido: " + plan + "\n" +
+        "⚡ Velocidad: " + velocidad + "\n" +
+        "💲 Precio: $" + precio + "/mes\n\n" +
+        "📧 Correo empresa: mgh417@gmail.com";
+
+    const telefonoEmpresa = "18298907880"; // ✅ TU NÚMERO CORRECTO
+
+    const url =
+        "https://wa.me/" + telefonoEmpresa +
+        "?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+</script>
+
+
+</body>
+</html>
